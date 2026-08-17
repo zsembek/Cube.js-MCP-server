@@ -172,7 +172,11 @@ async def raw_request(method: str, endpoint: str, params: Optional[Dict] = None,
     return TextContent(type="text", text=json.dumps(data))
 
 def main():
-    mcp.run()
+    mcp.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=8001
+    )
 
 if __name__ == "__main__":
     main()
